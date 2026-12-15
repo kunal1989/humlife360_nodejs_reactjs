@@ -1,4 +1,5 @@
 const authService = require('../services/authService');
+const env = require('../config/env');
 const { sendSuccess, sendError } = require('../utils/response');
 
 const login = async (req, res) => {
@@ -18,7 +19,19 @@ const login = async (req, res) => {
     return sendSuccess(res, 200, result.message, result.data);
   } catch (error) {
     console.error('Login error:', error);
-    return sendError(res, 500, 'Unable to process login request');
+
+    let message = 'Unable to process login request';
+    if (env.nodeEnv === 'development') {
+      if (error.code === 'ER_ACCESS_DENIED_ERROR') {
+        message = 'Database connection failed. Check DB credentials in .env.';
+      } else if (error.code === 'ER_BAD_DB_ERROR') {
+        message = 'Database not found. Check DB_NAME in .env.';
+      } else if (error.code === 'ER_NO_SUCH_TABLE') {
+        message = 'Required database tables are missing. Import the full HumLife360 schema into your database.';
+      }
+    }
+
+    return sendError(res, 500, message);
   }
 };
 

@@ -1,0 +1,102 @@
+.bg-trends-card {
+  background: #fff;
+  border: 1px solid #e4ebf2;
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+}
+
+.bg-trends-card__header {
+  margin-bottom: 1rem;
+}
+
+.bg-trends-card__kicker {
+  margin: 0;
+  color: #089bab;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bg-trends-card h2 {
+  margin: 0.25rem 0;
+  color: #1f3347;
+  font-size: 1.45rem;
+}
+
+.bg-trends-card__subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.bg-trends-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.bg-trends-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.bg-trends-filter input {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.92rem;
+  color: #1f3347;
+}
+
+.bg-trends-chart-wrap {
+  width: 100%;
+  min-height: 360px;
+}
+
+.bg-trends-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.75rem;
+}
+
+.bg-trends-tooltip {
+  background: #1f3347;
+  color: #fff;
+  border-radius: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+}
+
+.bg-trends-tooltip p {
+  margin: 0.15rem 0;
+}
+
+.bg-trends-tooltip__date {
+  font-weight: 700;
+}
+
+.bg-trends-tooltip__value {
+  color: #5eead4;
+  font-weight: 700;
+}
+
+.bg-trends-tooltip__event,
+.bg-trends-tooltip__time {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+@media (max-width: 640px) {
+  .bg-trends-filters {
+    grid-template-columns: 1fr;
+  }
+}

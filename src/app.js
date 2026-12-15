@@ -5,6 +5,8 @@ const morgan = require('morgan');
 
 const env = require('./config/env');
 const authRoutes = require('./routes/authRoutes');
+const bloodGlucoseRoutes = require('./routes/bloodGlucoseRoutes');
+const activityRoutes = require('./routes/activityRoutes');
 const { sendError } = require('./utils/response');
 
 const app = express();
@@ -20,6 +22,8 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/blood-glucose', bloodGlucoseRoutes);
+app.use('/api/activity', activityRoutes);
 
 app.use((_req, res) => {
   sendError(res, 404, 'Route not found');

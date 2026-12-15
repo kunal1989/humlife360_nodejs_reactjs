@@ -1,0 +1,261 @@
+.bg-assistant {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+  border: 1px solid #ccfbf1;
+  border-radius: 0.85rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.bg-assistant__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.bg-assistant__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bg-assistant__avatar {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.bg-assistant__name {
+  margin: 0;
+  color: #089bab;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.bg-assistant__status {
+  margin: 0.2rem 0 0;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.bg-assistant__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bg-assistant__controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.bg-assistant__language {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.bg-assistant__language select {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.85rem;
+  color: #1f3347;
+  background: #fff;
+  min-width: 7.5rem;
+}
+
+.bg-assistant__language select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.bg-assistant__btn {
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+}
+
+.bg-assistant__btn--primary {
+  background: linear-gradient(135deg, #089bab, #0f766e);
+  color: #fff;
+}
+
+.bg-assistant__btn--secondary {
+  background: #fff;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+
+.bg-assistant__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bg-assistant__error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.88rem;
+  margin-bottom: 0.75rem;
+}
+
+.bg-assistant__chat {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.25rem 0;
+}
+
+.bg-assistant__placeholder {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.bg-assistant__message {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  max-width: 92%;
+}
+
+.bg-assistant__message--assistant {
+  align-self: flex-start;
+}
+
+.bg-assistant__message--user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.bg-assistant__message-avatar {
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.bg-assistant__message p {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.85rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.bg-assistant__message--assistant p {
+  background: #fff;
+  border: 1px solid #dbeafe;
+  color: #1e293b;
+}
+
+.bg-assistant__message--user p {
+  background: #089bab;
+  color: #fff;
+}
+
+.bg-assistant__listening {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  background: #ecfeff;
+  border-radius: 0.65rem;
+  border: 1px dashed #5eead4;
+}
+
+.bg-assistant__listening p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.bg-assistant__pulse {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #089bab;
+  animation: bg-assistant-pulse 1s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.bg-assistant__progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.bg-assistant__progress-step {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.bg-assistant__progress-step.is-active {
+  background: #089bab;
+  color: #fff;
+  font-weight: 700;
+}
+
+.bg-assistant__progress-step.is-complete {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+@keyframes bg-assistant-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 640px) {
+  .bg-assistant__header {
+    flex-direction: column;
+  }
+
+  .bg-assistant__actions,
+  .bg-assistant__btn {
+    width: 100%;
+  }
+
+  .bg-assistant__chat {
+    max-height: 220px;
+  }
+
+  .bg-assistant__message {
+    max-width: 100%;
+  }
+
+  .bg-assistant__progress-step {
+    font-size: 0.68rem;
+  }
+}
