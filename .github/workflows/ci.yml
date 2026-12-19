@@ -21,10 +21,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 18
+          cache: npm
 
       # Backend
-      - name: Install backend dependencies
-        working-directory: ./nodejs
+      - name: Install backend dependencies        
         run: npm ci
 
       - name: Run backend tests
@@ -37,6 +37,6 @@ jobs:
         run: npm ci
 
       - name: Build React application
-        working-directory: ./nodejs/client
+        working-directory: ./client
         run: npm run build
 
