@@ -33,7 +33,7 @@ jobs:
 
       # Frontend
       - name: Install React dependencies
-        working-directory: ./nodejs/client
+        working-directory: ./client
         run: npm ci
 
       - name: Build React application
