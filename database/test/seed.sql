@@ -26,7 +26,7 @@ SET time_zone = "+00:00";
 --
 
 INSERT INTO `customer_details` (`customer_id`, `login_id`, `first_name`, `last_name`, `photo`, `address_1`, `address_2`, `city`, `state`, `pincode`, `country`, `region`, `date_of_birth`, `gender`, `time_to_call`, `institutional_id`, `individual_id`, `first_login_tutorial`, `is_active`, `create_datetime`, `update_datetime`, `is_deleted`, `delete_datetime`, `timezone`) VALUES
-(1558, 1623, 'Dushyant', 'Kushwah', NULL, 'Sudama Nagar', '', 'Indore', 'Madhya Pradesh', 452009, 'India', 'Asia', '1969-06-12', 'male', '23:30:00', NULL, NULL, 1, 1, '2026-01-07 19:25:49', '2026-09-13 19:04:48', 0, NULL, 'Asia/Calcutta');
+(5, 1623, 'Dushyant', 'Kushwah', NULL, 'Sudama Nagar', '', 'Indore', 'Madhya Pradesh', 452009, 'India', 'Asia', '1969-06-12', 'male', '23:30:00', NULL, NULL, 1, 1, '2026-01-07 19:25:49', '2026-09-13 19:04:48', 0, NULL, 'Asia/Calcutta');
 
 --
 -- Dumping data for table `master_activities`
