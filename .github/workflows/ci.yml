@@ -59,14 +59,14 @@ jobs:
       - name: Import database schema
        
         run: |
-          mysql -h 127.0.0.1 -P 3306 \
+          mysql --skip-ssl -h 127.0.0.1 -P 3306 \
             -u root -proot humlife360_test \
             < database/test/schema.sql
 
       - name: Import test data
        
         run: |
-          mysql -h 127.0.0.1 -P 3306 \
+          mysql --skip-ssl -h 127.0.0.1 -P 3306 \
             -u root -proot humlife360_test \
             < database/test/seed.sql
 
