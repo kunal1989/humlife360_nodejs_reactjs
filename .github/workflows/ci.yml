@@ -8,8 +8,31 @@ on:
     branches: [main]
 
 jobs:
-  backend-test:
+  test-and-build:
     runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mariadb:10.5
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: humlife360_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      NODE_ENV: test
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: humlife360_test
+      JWT_SECRET: test-secret-for-ci
 
     steps:
       - name: Checkout repository
@@ -20,10 +43,42 @@ jobs:
         with:
           node-version: 18
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+
+      - name: Install MariaDB client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mariadb-client
 
       - name: Install backend dependencies
+        
         run: npm ci
 
+      - name: Import database schema
+       
+        run: |
+          mysql -h 127.0.0.1 -P 3306 \
+            -u root -proot humlife360_test \
+            < database/test/schema.sql
+
+      - name: Import test data
+       
+        run: |
+          mysql -h 127.0.0.1 -P 3306 \
+            -u root -proot humlife360_test \
+            < database/test/seed.sql
+
       - name: Run backend tests
+        
         run: npm test -- --runInBand
+
+      - name: Install frontend dependencies
+        working-directory: ./client
+        run: npm ci
+
+      - name: Build React frontend
+        working-directory: ./client
+        run: npm run build
 
