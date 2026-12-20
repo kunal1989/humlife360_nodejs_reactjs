@@ -13,7 +13,7 @@ describe('fetchMasterActivities Integration Tests', () => {
 
          //Independently sort the expected records so their order matches the 'ORDER BY' sorting in activityService
          expectedRows.sort((a, b) => 
-           a.activity_name.localeCompare(b.activity_name); //sort alphabetically
+           a.activity_name.localeCompare(b.activity_name) //sort alphabetically
          ); 
 
          const result = await fetchMasterActivities();
