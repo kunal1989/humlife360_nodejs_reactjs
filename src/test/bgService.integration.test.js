@@ -30,7 +30,8 @@ describe('addBloodGlucoseEntry integration tests', () => {
      test('Should store blood glucose data entry into database', async () => {         
               
          const [rows] = await pool.query(
-            `SELECT * FROM customer_blood_glucose_data WHERE customer_blood_glucose_id = ?`,    
+            `SELECT *,DATE_FORMAT(event_local_datetime, '%Y-%m-%d %H:%i:%s')
+   AS formatted_datetime FROM customer_blood_glucose_data WHERE customer_blood_glucose_id = ?`,    
               [result.id]          
          );         
 
@@ -39,12 +40,8 @@ describe('addBloodGlucoseEntry integration tests', () => {
 
          expect(rows[0].customer_id).toBe(input.customerId);
          expect(rows[0].blood_glucose_event_id).toBe(input.bloodGlucoseEventId);
-         expect(rows[0].blood_glucose_value).toBe(input.bloodGlucoseValue);
-
-         const formattedDate = new Date(rows[0].event_local_datetime)
-  .toLocaleString('sv-SE', { timeZone: 'Asia/Kolkata' });
-         expect(formattedDate).toBe(input.eventLocalDatetime);
-
+         expect(rows[0].blood_glucose_value).toBe(input.bloodGlucoseValue);        
+         expect(rows[0].formatted_datetime).toBe(input.eventLocalDatetime);
          expect(rows[0].is_active).toBe(1);
       });     
      
@@ -71,7 +68,7 @@ describe('updateBloodGlucoseEntry integration tests', () => {
       const updatedResult = await updateBloodGlucoseEntry(newInput);            
 
       const [row] = await pool.query(
-         `SELECT * FROM customer_blood_glucose_data WHERE customer_blood_glucose_id=?`,
+         `SELECT *,DATE_FORMAT(event_local_datetime, '%Y-%m-%d %H:%i:%s') AS formatted_datetime FROM customer_blood_glucose_data WHERE customer_blood_glucose_id=?`,
          [updatedResult.id]
       );
 
@@ -83,11 +80,8 @@ describe('updateBloodGlucoseEntry integration tests', () => {
       expect(row[0].customer_id).toBe(updatedResult.customerId);
       expect(row[0].customer_blood_glucose_id).toBe(updatedResult.id);
       expect(row[0].blood_glucose_event_id).toBe(updatedResult.bloodGlucoseEventId);
-      expect(row[0].blood_glucose_value).toBe(updatedResult.bloodGlucoseValue);
-
-      const formattedDate = new Date(row[0].event_local_datetime)
-  .toLocaleString('sv-SE', { timeZone: 'Asia/Kolkata' });
-      expect(formattedDate).toBe(updatedResult.eventLocalDatetime);
+      expect(row[0].blood_glucose_value).toBe(updatedResult.bloodGlucoseValue);      
+      expect(rows[0].formatted_datetime).toBe(updatedResult.eventLocalDatetime);
 
       expect(row[0].is_active).toBe(1);
    });   
