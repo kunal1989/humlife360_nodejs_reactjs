@@ -18,7 +18,7 @@ jobs:
           MYSQL_ROOT_PASSWORD: root
           MYSQL_DATABASE: humlife360_test
         ports:
-          - 3307:3306
+          - 3306:3306
         options: >-
           --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=10s
@@ -28,7 +28,7 @@ jobs:
     env:
       NODE_ENV: test
       DB_HOST: 127.0.0.1
-      DB_PORT: 3307
+      DB_PORT: 3306
       DB_USER: root
       DB_PASSWORD: root
       DB_NAME: humlife360_test
@@ -59,14 +59,14 @@ jobs:
       - name: Import database schema
        
         run: |
-          mysql --skip-ssl -h 127.0.0.1 -P 3307 \
+          mysql --skip-ssl -h 127.0.0.1 -P 3306 \
             -u root -proot humlife360_test \
             < database/test/schema.sql
 
       - name: Import test data
        
         run: |
-          mysql --skip-ssl -h 127.0.0.1 -P 3307 \
+          mysql --skip-ssl -h 127.0.0.1 -P 3306 \
             -u root -proot humlife360_test \
             < database/test/seed.sql
 
