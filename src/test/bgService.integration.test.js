@@ -81,7 +81,7 @@ describe('updateBloodGlucoseEntry integration tests', () => {
       expect(row[0].customer_blood_glucose_id).toBe(updatedResult.id);
       expect(row[0].blood_glucose_event_id).toBe(updatedResult.bloodGlucoseEventId);
       expect(row[0].blood_glucose_value).toBe(updatedResult.bloodGlucoseValue);      
-      expect(rows[0].formatted_datetime).toBe(updatedResult.eventLocalDatetime);
+      expect(row[0].formatted_datetime).toBe(updatedResult.eventLocalDatetime);
 
       expect(row[0].is_active).toBe(1);
    });   
