@@ -128,7 +128,7 @@ jobs:
       - name: Merge main into production
         run: |
           git fetch origin
-          git checkout production
+          git checkout -B production origin/production
           git merge --ff-only origin/main
           git push origin production
 
