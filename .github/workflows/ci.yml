@@ -81,4 +81,54 @@ jobs:
       - name: Build React frontend
         working-directory: ./client
         run: npm run build
+        
+        
+        
+        # JOB 2: Wait for manual approval
+  approve-production:
+    name: Approve Production Promotion
+    needs: test-and-build
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: Production
+
+    steps:
+      - name: Approval completed
+        run: echo "Production promotion approved."
+
+
+  # JOB 3: Merge main into production
+  promote-to-production:
+    name: Promote Main to Production
+    needs: approve-production
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Merge main into production
+        run: |
+          git fetch origin
+          git checkout production
+          git merge --ff-only origin/main
+          git push origin production
 
